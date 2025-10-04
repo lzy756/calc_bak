@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科学计算器</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="calculator">
+            <h1 class="calculator-title">科学计算器</h1>
+            
+            <!-- 显示区域 -->
+            <div class="display">
+                <div class="expression-display" id="expressionDisplay"></div>
+                <div class="result-display" id="resultDisplay">0</div>
+                <div class="error-display" id="errorDisplay"></div>
+            </div>
+            
+            <!-- 历史记录 -->
+            <div class="history" id="historyContainer">
+                <h3>历史记录</h3>
+                <div class="history-list" id="historyList"></div>
+            </div>
+            
+            <!-- 按钮区域 -->
+            <div class="buttons">
+                <!-- 控制按钮行 -->
+                <div class="button-row control-row">
+                    <button class="btn btn-clear" onclick="clearAll()">C</button>
+                    <button class="btn btn-delete" onclick="deleteLast()">←</button>
+                    <button class="btn btn-parenthesis" onclick="appendToExpression('(')">(</button>
+                    <button class="btn btn-parenthesis" onclick="appendToExpression(')')">)</button>
+                    <button class="btn btn-mode" onclick="toggleMode()" id="modeBtn">基本</button>
+                </div>
+                
+                <!-- 主计算区域 -->
+                <div class="main-calculator">
+                    <!-- 数字键盘区 -->
+                    <div class="number-pad">
+                        <button class="btn btn-number" onclick="appendToExpression('7')">7</button>
+                        <button class="btn btn-number" onclick="appendToExpression('8')">8</button>
+                        <button class="btn btn-number" onclick="appendToExpression('9')">9</button>
+                        
+                        <button class="btn btn-number" onclick="appendToExpression('4')">4</button>
+                        <button class="btn btn-number" onclick="appendToExpression('5')">5</button>
+                        <button class="btn btn-number" onclick="appendToExpression('6')">6</button>
+                        
+                        <button class="btn btn-number" onclick="appendToExpression('1')">1</button>
+                        <button class="btn btn-number" onclick="appendToExpression('2')">2</button>
+                        <button class="btn btn-number" onclick="appendToExpression('3')">3</button>
+                        
+                        <button class="btn btn-number btn-zero" onclick="appendToExpression('0')">0</button>
+                        <button class="btn btn-number" onclick="appendToExpression('.')">.</button>
+                    </div>
+                    
+                    <!-- 运算符区 -->
+                    <div class="operator-pad">
+                        <button class="btn btn-operator" onclick="appendToExpression(' + ')">+</button>
+                        <button class="btn btn-operator" onclick="appendToExpression(' - ')">-</button>
+                        <button class="btn btn-operator" onclick="appendToExpression(' * ')">×</button>
+                        <button class="btn btn-operator" onclick="appendToExpression(' / ')">÷</button>
+                        <button class="btn btn-equals" onclick="calculateExpression()">=</button>
+                    </div>
+                </div>
+                
+                <!-- 科学函数区域 -->
+                <div class="scientific-panel scientific-btn">
+                    <div class="scientific-row">
+                        <button class="btn btn-scientific" onclick="appendToExpression('sin(')">sin</button>
+                        <button class="btn btn-scientific" onclick="appendToExpression('cos(')">cos</button>
+                        <button class="btn btn-scientific" onclick="appendToExpression('tan(')">tan</button>
+                        <button class="btn btn-scientific" onclick="appendToExpression('log(')">log</button>
+                        <button class="btn btn-scientific" onclick="appendToExpression('ln(')">ln</button>
+                    </div>
+                    
+                    <div class="scientific-row">
+                        <button class="btn btn-scientific" onclick="appendToExpression('π')">π</button>
+                        <button class="btn btn-scientific" onclick="appendToExpression('e')">e</button>
+                        <button class="btn btn-scientific" onclick="appendToExpression('^')">^</button>
+                        <button class="btn btn-scientific" onclick="appendToExpression('sqrt(')">√</button>
+                        <button class="btn btn-scientific" onclick="appendToExpression('abs(')">abs</button>
+                    </div>
+                    
+                    <div class="scientific-row">
+                        <button class="btn btn-scientific" onclick="appendToExpression('exp(')">exp</button>
+                        <button class="btn btn-scientific" onclick="appendToExpression('factorial(')">n!</button>
+                        <button class="btn btn-scientific" onclick="appendToExpression('mod')">mod</button>
+                        <button class="btn btn-scientific" onclick="appendToExpression('mean(')">mean</button>
+                        <button class="btn btn-scientific" onclick="appendToExpression('floor(')">floor</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 状态信息 -->
+            <div class="status">
+                <span id="statusText">就绪</span>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/calculator.js') }}"></script>
+</body>
+</html>
